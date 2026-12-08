@@ -105,73 +105,69 @@ export function ExitIntentPopup() {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="relative grid w-full max-w-3xl overflow-hidden rounded-3xl outline-none bg-background shadow-[0_40px_100px_-30px_rgba(15,23,42,0.6)] md:grid-cols-[0.95fr_1.05fr]"
+            className="relative grid w-full max-w-[760px] overflow-hidden rounded-2xl bg-background outline-none shadow-[0_40px_100px_-30px_rgba(15,23,42,0.6)] md:grid-cols-2"
           >
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Fechar"
-              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-foreground shadow-sm transition-colors hover:bg-white md:border md:border-border"
+              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white text-foreground shadow-[0_4px_14px_rgba(15,23,42,0.18)] transition-colors hover:bg-section"
             >
-              <X size={18} />
+              <X size={17} />
             </button>
 
-            {/* Alexandre recortado na frente do logo da Lagos */}
-            <div className="relative h-60 overflow-hidden bg-[radial-gradient(120%_90%_at_30%_20%,#3B78F2,#155EEF_45%,#0B2A7A)] md:h-auto md:min-h-[400px]">
-              <div className="absolute -left-6 top-5 flex h-44 w-44 items-center justify-center rounded-[2.5rem] border-2 border-white/30 bg-white/[0.08] md:-left-8 md:top-8 md:h-64 md:w-64">
+            {/* Painel da marca: ícone da Lagos atrás e o Alexandre do peito pra cima */}
+            <div className="relative h-72 overflow-hidden bg-[radial-gradient(90%_80%_at_68%_42%,#3B78F2_0%,#155EEF_42%,#0A2F8F_100%)] md:h-auto md:min-h-[400px]">
+              {/* moldura fina no canto */}
+              <div className="pointer-events-none absolute left-3 top-3 h-[46%] w-[60%] rounded-[1.75rem] border border-white/20" />
+              {/* ícone grande da Lagos, cortado pela borda esquerda */}
+              <div className="pointer-events-none absolute -left-10 top-8 flex h-44 w-44 items-center justify-center rounded-[2.4rem] border-[5px] border-white/90 bg-white/[0.07] shadow-[0_0_44px_rgba(255,255,255,0.35),inset_0_0_30px_rgba(255,255,255,0.22)] md:-left-12 md:top-10 md:h-60 md:w-60 md:rounded-[3rem] md:border-[6px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo-lagos-light.png"
                   alt=""
-                  className="h-36 w-36 object-contain opacity-80 [filter:brightness(0)_invert(1)] md:h-56 md:w-56"
+                  className="h-32 w-32 object-contain [filter:brightness(0)_invert(1)] md:h-44 md:w-44"
                 />
               </div>
               <Image
                 src="/popup-alexandre.png"
                 alt="Alexandre, da Lagos Assessoria"
-                width={630}
-                height={640}
-                sizes="(min-width: 768px) 360px, 280px"
-                className="absolute -right-10 bottom-0 h-[94%] w-auto max-w-none object-contain object-bottom md:-right-16 md:h-[86%]"
+                width={660}
+                height={424}
+                sizes="(min-width: 768px) 560px, 420px"
+                className="absolute bottom-0 left-[60%] h-[88%] w-auto max-w-none -translate-x-1/2 md:left-[66%] md:h-[84%]"
               />
-              <div className="absolute bottom-4 left-4 rounded-xl border border-white/25 bg-[#0B2A7A]/70 px-3.5 py-2 text-white md:bottom-6 md:left-5">
-                <p className="font-heading text-base font-bold leading-tight">Alexandre</p>
-                <p className="text-xs text-white/75">Lagos Assessoria</p>
+              <div className="absolute bottom-4 right-3 rounded-xl border border-white/35 bg-[#0B2A7A]/45 px-3.5 py-2 text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] backdrop-blur-md md:bottom-[13%] md:right-4">
+                <p className="font-heading text-[1.05rem] font-bold leading-tight">Alexandre</p>
+                <p className="text-xs text-white/80">Lagos Assessoria</p>
               </div>
             </div>
 
             <div className="flex flex-col justify-center p-7 md:p-9">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
-                <Gift size={14} />
+              <p className="inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#DC2626]">
+                <Gift size={13} />
                 {PROMO_NATAL.ativa ? `${PROMO_NATAL.selo} · Brinde exclusivo` : "Brinde exclusivo"}
               </p>
               <h2
                 id="popup-saida-titulo"
-                className="mt-3 font-heading text-[1.6rem] font-bold leading-tight tracking-tight text-foreground md:text-[1.9rem]"
+                className="mt-3 font-sans text-[1.6rem] font-medium leading-[1.2] tracking-[-0.01em] text-foreground md:text-[1.75rem]"
               >
-                Antes de sair: faça seu diagnóstico gratuito e ganhe a estruturação do seu comercial
+                Faça um diagnóstico gratuito e ganhe a estruturação comercial do seu negócio
               </h2>
-              <p className="mt-4 leading-relaxed text-muted">
-                Um diagnóstico rápido do seu negócio, sem custo e sem compromisso. De brinde, a gente estrutura o seu
-                comercial para você vender mais em 2027.
+              <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">
+                Um diagnóstico rápido, sem custo e sem compromisso. De brinde, estruturamos o seu comercial para você
+                vender mais em 2027.
               </p>
               <a
                 href="#formulario"
                 onClick={goToForm}
-                className="mt-7 inline-flex items-center justify-between gap-4 self-start rounded-full bg-[#15803d] py-2 pl-6 pr-2 font-semibold text-white transition-colors hover:bg-[#166534]"
+                className="mt-7 inline-flex items-center justify-between gap-5 self-start rounded-full bg-[#15803d] py-1.5 pl-6 pr-1.5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-[#166534]"
               >
                 Quero meu diagnóstico
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#15803d]">
-                  <ArrowUpRight size={20} />
+                  <ArrowUpRight size={19} />
                 </span>
               </a>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="mt-4 self-start text-sm text-muted underline-offset-4 hover:underline"
-              >
-                Agora não
-              </button>
             </div>
           </motion.div>
         </motion.div>

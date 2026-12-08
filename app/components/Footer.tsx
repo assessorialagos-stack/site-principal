@@ -16,7 +16,6 @@ const columns = [
   {
     title: "Navegação",
     links: [
-      { label: "Método", href: "#metodo" },
       { label: "Resultados", href: "#cases" },
       { label: "Depoimentos", href: "#depoimentos" },
       { label: "FAQ", href: "#faq" },

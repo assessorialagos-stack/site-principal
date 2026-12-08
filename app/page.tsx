@@ -6,7 +6,6 @@ import { LeadForm } from "./components/LeadForm";
 import { PositioningSection } from "./components/PositioningSection";
 import { CTAStrip } from "./components/CTAStrip";
 import { ServicesSection } from "./components/ServicesSection";
-import { FunnelSection } from "./components/FunnelSection";
 import { CasesSection } from "./components/CasesSection";
 import { TestimonialsSection } from "./components/TestimonialsSection";
 import { FAQSection } from "./components/FAQSection";
@@ -31,7 +30,6 @@ export default function Home() {
             subtitle="Agende um diagnóstico gratuito e descubra onde está o dinheiro que sua operação está deixando na mesa."
           />
           <ServicesSection />
-          <FunnelSection />
           <CasesSection />
           <TestimonialsSection />
           <CTAStrip

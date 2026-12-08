@@ -11,4 +11,16 @@ export const PROMO_NATAL = {
   chamada: "Condições especiais para começar 2027 vendendo mais",
   /** Etiqueta de presente pendurada na foto do hero. */
   etiqueta: "Presente de Natal",
+  /** Preço de entrada dos planos durante a promo (R$/mês). */
+  planoAPartirDe: "847",
 };
+
+// ── Valores exibidos no site ─────────────────────────────────────────────────
+/** Preço de entrada dos planos fora da promo (R$/mês). */
+const PLANO_REGULAR = "1.500";
+
+/** "A partir de" dos planos: o da promo enquanto ela estiver ativa. */
+export const PLANO_A_PARTIR_DE = PROMO_NATAL.ativa ? PROMO_NATAL.planoAPartirDe : PLANO_REGULAR;
+
+/** Investimento em anúncios recomendado (R$/mês). O mínimo depende do negócio. */
+export const MIDIA_RECOMENDADA = "1.000";

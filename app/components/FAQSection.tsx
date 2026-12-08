@@ -5,12 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/app/lib/cn";
 import { SectionHeading } from "./ui/SectionHeading";
+import { PROMO_NATAL, PLANO_A_PARTIR_DE, MIDIA_RECOMENDADA } from "@/app/lib/promo";
 
 const faqs = [
   {
     question: "Qual o investimento mínimo para ser cliente?",
     answer:
-      "Trabalhamos com planos de assessoria a partir de R$ 1.500 mensais. Além do valor do nosso serviço, recomendamos um investimento em anúncios no Meta/Google compatível com a sua meta de faturamento, que será definido em conjunto durante nosso diagnóstico inicial.",
+      `Trabalhamos com planos de assessoria a partir de R$ ${PLANO_A_PARTIR_DE} mensais${PROMO_NATAL.ativa ? " (condição da Promo de Natal)" : ""}. Além do valor do nosso serviço, existe o investimento em anúncios no Meta/Google: o mínimo depende da necessidade do seu negócio e é definido em conjunto no diagnóstico inicial, mas a nossa recomendação é de pelo menos R$ ${MIDIA_RECOMENDADA} por mês.`,
   },
   {
     question: "Vocês atendem o meu tipo de negócio?",

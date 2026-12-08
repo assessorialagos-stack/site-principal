@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { LEAD_EMAIL, SITE_URL } from "@/app/lib/contact";
 import { sendLeadToMeta } from "@/app/lib/metaCapi";
+import { MIDIA_RECOMENDADA } from "@/app/lib/promo";
 
 // ── Envio dos leads por e-mail (FormSubmit) ──────────────────────────────────
 // Docs: https://formsubmit.co/documentation  •  https://formsubmit.co/ajax-documentation
@@ -123,7 +124,7 @@ export async function POST(request: Request) {
     Segmento: data.segmento || "",
     "Cidade/Estado": data.cidadeEstado || "",
     "Faturamento mensal": data.faturamento || "",
-    "Pode investir a partir de R$ 1.500/mês": data.investimento || "",
+    [`Pode investir a partir de R$ ${MIDIA_RECOMENDADA}/mês`]: data.investimento || "",
     Site: data.site || "(não informado)",
     "Data/hora": formatarDataHora(data.data_hora),
     Origem: data.pagina_origem || "/",

@@ -6,7 +6,7 @@ import { ActionButton } from "./ui/ActionButton";
 import { WhatsAppIcon } from "./ui/SocialIcons";
 import { PromoTag } from "./ui/PromoTag";
 import { Snowfall } from "./ui/Snowfall";
-import { PROMO_NATAL } from "@/app/lib/promo";
+import { PROMO_NATAL, PLANO_A_PARTIR_DE } from "@/app/lib/promo";
 import { whatsappLink } from "@/app/lib/contact";
 
 /**
@@ -91,7 +91,7 @@ export function CTAStrip({
               <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
                 <span className="inline-flex items-baseline gap-1 rounded-full border border-border bg-section px-4 py-1.5 text-sm">
                   <span className="text-muted">Planos a partir de</span>
-                  <span className="ml-1 font-heading text-lg font-bold">R$ 1.500</span>
+                  <span className="ml-1 font-heading text-lg font-bold">R$ {PLANO_A_PARTIR_DE}</span>
                   <span className="text-muted">/mês</span>
                 </span>
                 <ActionButton href={ctaHref} icon={<ArrowRight size={18} />}>

@@ -8,6 +8,7 @@ import { Backdrop } from "./ui/Backdrop";
 import StarBorder from "./reactbits/StarBorder";
 import { whatsappLink } from "@/app/lib/contact";
 import { newEventId, trackPixel } from "@/app/lib/metaPixel";
+import { MIDIA_RECOMENDADA } from "@/app/lib/promo";
 
 type FormData = {
   nome: string;
@@ -119,7 +120,7 @@ export function LeadForm() {
       `*Segmento:* ${d.segmento}`,
       `*Cidade/Estado:* ${d.cidadeEstado}`,
       `*Faturamento mensal:* ${d.faturamento}`,
-      `*Pode investir a partir de R$ 1.500/mês:* ${d.investimento}`,
+      `*Pode investir a partir de R$ ${MIDIA_RECOMENDADA}/mês:* ${d.investimento}`,
     ];
     if (d.site) linhas.push(`*Site:* ${d.site}`);
     return linhas.join("\n");
@@ -178,7 +179,7 @@ export function LeadForm() {
             Segmento: formData.segmento,
             "Cidade/Estado": formData.cidadeEstado,
             "Faturamento mensal": formData.faturamento,
-            "Pode investir a partir de R$ 1.500/mês": formData.investimento,
+            [`Pode investir a partir de R$ ${MIDIA_RECOMENDADA}/mês`]: formData.investimento,
             Site: formData.site || "(não informado)",
           }),
         });
@@ -342,7 +343,7 @@ export function LeadForm() {
 
             <div className="space-y-3">
               <label className={labelCls}>
-                Você tem disponibilidade de investir a partir de R$ 1.500/mês? *
+                Você tem disponibilidade de investir a partir de R$ {MIDIA_RECOMENDADA}/mês? *
               </label>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 {["Sim", "Não", "Quero entender melhor"].map((option) => (

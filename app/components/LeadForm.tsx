@@ -9,6 +9,7 @@ import StarBorder from "./reactbits/StarBorder";
 import { whatsappLink } from "@/app/lib/contact";
 import { newEventId, trackPixel } from "@/app/lib/metaPixel";
 import { MIDIA_RECOMENDADA } from "@/app/lib/promo";
+import { LEAD_SENT_KEY } from "./ExitIntentPopup";
 
 type FormData = {
   nome: string;
@@ -141,6 +142,11 @@ export function LeadForm() {
     // Lead no pixel (navegador). O servidor manda o mesmo evento pela API de
     // Conversões com este event_id, e a Meta deduplica.
     const eventId = newEventId();
+
+    // Quem já enviou o formulário não vê mais o pop-up de saída nesta visita.
+    try {
+      sessionStorage.setItem(LEAD_SENT_KEY, "1");
+    } catch {}
     if (!honey) trackPixel("Lead", eventId);
 
     const payload = { ...formData, ...tracking, event_id: eventId, _honey: honey };

@@ -10,6 +10,7 @@ import { CasesSection } from "./components/CasesSection";
 import { TestimonialsSection } from "./components/TestimonialsSection";
 import { FAQSection } from "./components/FAQSection";
 import { Footer } from "./components/Footer";
+import { ExitIntentPopup } from "./components/ExitIntentPopup";
 
 // Estrutura de página inspirada em bluefy.com.br: hero, faixa de logos,
 // posicionamento, faixas de chamada entre os blocos, serviços em zigue-zague,
@@ -52,6 +53,7 @@ export default function Home() {
         </PageReveal>
       </main>
       <Footer />
+      <ExitIntentPopup />
     </>
   );
 }

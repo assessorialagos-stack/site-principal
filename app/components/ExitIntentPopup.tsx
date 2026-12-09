@@ -105,7 +105,7 @@ export function ExitIntentPopup() {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="relative grid w-full max-w-[760px] overflow-hidden rounded-2xl bg-background outline-none shadow-[0_40px_100px_-30px_rgba(15,23,42,0.6)] md:grid-cols-2"
+            className="relative grid max-h-[calc(100dvh-2rem)] w-full max-w-[760px] overflow-y-auto rounded-2xl bg-background outline-none shadow-[0_40px_100px_-30px_rgba(15,23,42,0.6)] md:grid-cols-2"
           >
             <button
               type="button"
@@ -116,31 +116,15 @@ export function ExitIntentPopup() {
               <X size={17} />
             </button>
 
-            {/* Painel da marca: ícone da Lagos atrás e o Alexandre do peito pra cima */}
-            <div className="relative h-72 overflow-hidden bg-[radial-gradient(90%_80%_at_68%_42%,#3B78F2_0%,#155EEF_42%,#0A2F8F_100%)] md:h-auto md:min-h-[400px]">
-              {/* moldura fina no canto */}
-              <div className="pointer-events-none absolute left-3 top-3 h-[46%] w-[60%] rounded-[1.75rem] border border-white/20" />
-              {/* ícone grande da Lagos, cortado pela borda esquerda */}
-              <div className="pointer-events-none absolute -left-10 top-8 flex h-44 w-44 items-center justify-center rounded-[2.4rem] border-[5px] border-white/90 bg-white/[0.07] shadow-[0_0_44px_rgba(255,255,255,0.35),inset_0_0_30px_rgba(255,255,255,0.22)] md:-left-12 md:top-10 md:h-60 md:w-60 md:rounded-[3rem] md:border-[6px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/logo-lagos-light.png"
-                  alt=""
-                  className="h-32 w-32 object-contain [filter:brightness(0)_invert(1)] md:h-44 md:w-44"
-                />
-              </div>
+            {/* Arte do pop-up: o Alexandre com o ícone da Lagos atrás */}
+            <div className="relative h-64 overflow-hidden bg-[#0A2F8F] sm:h-80 md:h-auto md:min-h-[400px]">
               <Image
-                src="/popup-alexandre.png"
+                src="/popup-alexandre.jpg"
                 alt="Alexandre, da Lagos Assessoria"
-                width={660}
-                height={424}
-                sizes="(min-width: 768px) 560px, 420px"
-                className="absolute bottom-0 left-[60%] h-[88%] w-auto max-w-none -translate-x-1/2 md:left-[66%] md:h-[84%]"
+                fill
+                sizes="(min-width: 768px) 380px, 100vw"
+                className="object-cover object-[center_15%] md:object-center"
               />
-              <div className="absolute bottom-4 right-3 rounded-xl border border-white/35 bg-[#0B2A7A]/45 px-3.5 py-2 text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] backdrop-blur-md md:bottom-[13%] md:right-4">
-                <p className="font-heading text-[1.05rem] font-bold leading-tight">Alexandre</p>
-                <p className="text-xs text-white/80">Lagos Assessoria</p>
-              </div>
             </div>
 
             <div className="flex flex-col justify-center p-7 md:p-9">

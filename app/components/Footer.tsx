@@ -45,7 +45,9 @@ export function Footer() {
             </p>
             <div className="mt-2 flex gap-3">
               <a
-                href="#"
+                href="https://www.instagram.com/_assessorialagos/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-all hover:border-border-strong hover:text-foreground"
                 aria-label="Instagram"
               >

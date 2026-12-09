@@ -137,7 +137,7 @@ export function Header() {
             { label: "Quero uma análise", ariaLabel: "Falar com a Lagos", link: "#formulario" },
           ]}
           socialItems={[
-            { label: "Instagram", link: "https://instagram.com" },
+            { label: "Instagram", link: "https://www.instagram.com/_assessorialagos/" },
             { label: "WhatsApp", link: whatsappLink() },
           ]}
         />
